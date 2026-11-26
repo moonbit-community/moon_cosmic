@@ -118,7 +118,7 @@ pub fn BidiParagraphs::next(self : BidiParagraphs) -> (BidiParagraphs, String)? 
 ///|
 pub fn BidiParagraphs::iter(self : BidiParagraphs) -> Iter[String] {
   let mut it = self
-  Iter::new(fn() {
+  Iter(fn() {
     match it.next() {
       None => None
       Some((next, para)) => {

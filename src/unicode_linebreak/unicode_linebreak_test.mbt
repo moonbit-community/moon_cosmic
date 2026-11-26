@@ -14,7 +14,7 @@
 
 ///|
 fn ulb_slice_string(s : String, start : Int32, end : Int32) -> String {
-  let sb = StringBuilder(size_hint=end - start)
+  let sb = StringBuilder(capacity=end - start)
   sb.write_view(s[:].clamped_view(start~, end~))
   sb.to_string()
 }
@@ -160,7 +160,7 @@ fn ulb_codepoint_utf16_len(cp : Int32) -> Int32 {
 
 ///|
 fn ulb_build_text(codepoints : Array[Int32]) -> String {
-  let sb = StringBuilder(size_hint=codepoints.length() * 2)
+  let sb = StringBuilder(capacity=codepoints.length() * 2)
   for cp in codepoints {
     match ulb_codepoint_to_char(cp) {
       None => abort("invalid codepoint in LineBreakTest.txt")

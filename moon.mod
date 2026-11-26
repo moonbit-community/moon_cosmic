@@ -1,12 +1,12 @@
 name = "Milky2018/moon_cosmic"
 
-version = "0.3.9"
+version = "0.3.10"
 
 import {
-  "Milky2018/moon_swash@0.1.15",
-  "Milky2018/moon_zeno@0.1.5",
+  "Milky2018/moon_swash@0.1.16",
+  "Milky2018/moon_zeno@0.1.6",
   "Milky2018/moon_skrifa@0.2.0",
-  "moonbitlang/x@0.5.7",
+  "moonbitlang/x@0.5.9",
 }
 
 readme = "README.mbt.md"

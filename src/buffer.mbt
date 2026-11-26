@@ -411,7 +411,7 @@ pub fn Buffer::size(self : Buffer) -> (Float?, Float?) {
 
 ///|
 fn slice_string(s : String, start : Int32, end : Int32) -> String {
-  let sb = StringBuilder(size_hint=(end - start) * 2)
+  let sb = StringBuilder(capacity=(end - start) * 2)
   sb.write_view(s[:].clamped_view(start~, end~))
   sb.to_string()
 }
@@ -499,7 +499,7 @@ pub fn Buffer::set_rich_text(
   shaping : Shaping,
   alignment : Align?,
 ) -> Buffer {
-  let string_sb = StringBuilder(size_hint=256)
+  let string_sb = StringBuilder(capacity=256)
   let span_data : Array[(Attrs, Int32, Int32)] = []
   let mut end = 0
   for sp in spans {

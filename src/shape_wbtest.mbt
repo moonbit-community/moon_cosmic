@@ -126,7 +126,7 @@ test "shape_levels_require_new_run splits on any level change" {
 
 ///|
 fn repeated_ascii_digit(n : Int32) -> String {
-  let sb = StringBuilder(size_hint=n)
+  let sb = StringBuilder(capacity=n)
   for _ in 0..<n {
     sb.write_char('1')
   }

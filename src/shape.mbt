@@ -218,7 +218,7 @@ fn slice_text_utf16(text : String, start : Int32, end : Int32) -> String {
   let s = clamp_text_index(start, text_len)
   let e = clamp_text_index(end, text_len)
   let to = if e < s { s } else { e }
-  let sb = StringBuilder(size_hint=(to - s) * 2)
+  let sb = StringBuilder(capacity=(to - s) * 2)
   sb.write_view(text[:].clamped_view(start=s, end=to))
   sb.to_string()
 }
@@ -1053,7 +1053,7 @@ fn shape_line_source_text(line : ShapeLine) -> String {
       max_end = g.end
     }
   }
-  let sb = StringBuilder(size_hint=max_end)
+  let sb = StringBuilder(capacity=max_end)
   for _ in 0..<max_end {
     sb.write_char(' ')
   }

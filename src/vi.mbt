@@ -123,7 +123,7 @@ fn vi_open_line_above(editor : Editor) -> Editor {
 
 ///|
 fn string_append_char(s : String, ch : Char) -> String {
-  let sb = StringBuilder(size_hint=s.length() + ch.utf16_len())
+  let sb = StringBuilder(capacity=s.length() + ch.utf16_len())
   sb.write_string(s)
   sb.write_char(ch)
   sb.to_string()
@@ -243,7 +243,7 @@ fn string_pop_last_char(s : String) -> String {
   for p in s.iter2() {
     last = p.0
   }
-  let sb = StringBuilder(size_hint=last)
+  let sb = StringBuilder(capacity=last)
   sb.write_view(s[:].clamped_view(start=0, end=last))
   sb.to_string()
 }

@@ -19,7 +19,7 @@
 /// - It focuses on cache invalidation and text/span mutations (append/split_off),
 ///   keeping API naming/semantics aligned with upstream.
 fn string_concat(a : String, b : String) -> String {
-  let sb = StringBuilder(size_hint=(a.length() + b.length()) * 2)
+  let sb = StringBuilder(capacity=(a.length() + b.length()) * 2)
   sb.write_string(a)
   sb.write_string(b)
   sb.to_string()
@@ -27,7 +27,7 @@ fn string_concat(a : String, b : String) -> String {
 
 ///|
 fn substring(s : String, start : Int32, end : Int32) -> String {
-  let sb = StringBuilder(size_hint=(end - start) * 2)
+  let sb = StringBuilder(capacity=(end - start) * 2)
   sb.write_view(s[:].clamped_view(start~, end~))
   sb.to_string()
 }

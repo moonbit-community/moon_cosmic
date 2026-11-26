@@ -42,7 +42,7 @@ fn clamp(v : Int32, lo : Int32, hi : Int32) -> Int32 {
 
 ///|
 fn leading_whitespace(s : String) -> String {
-  let sb = StringBuilder(size_hint=32)
+  let sb = StringBuilder(capacity=32)
   for ch in s {
     if ch.is_whitespace() {
       sb.write_char(ch)
@@ -200,7 +200,7 @@ fn deleted_text(buffer : Buffer, start : Cursor, end : Cursor) -> String {
     let b = clamp(end.index, a, line.length())
     slice_string(line, a, b)
   } else {
-    let sb = StringBuilder(size_hint=64)
+    let sb = StringBuilder(capacity=64)
     let first = lines[start_line]
     let first_text = first.text()
     let a = clamp(start.index, 0, first_text.length())
@@ -610,7 +610,7 @@ pub fn Editor::copy_selection(self : Editor) -> String? {
         let text = lines[start.line].text()
         Some(slice_string(text, start.index, end.index))
       } else {
-        let sb = StringBuilder(size_hint=64)
+        let sb = StringBuilder(capacity=64)
         // First line.
         {
           let text = lines[start.line].text()
