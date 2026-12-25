@@ -50,7 +50,8 @@ pub struct ShapeGlyph {
 }
 
 ///|
-pub fn ShapeGlyph::new(
+#alias(new, pending_deprecated="Use `ShapeGlyph(...)` instead")
+pub fn ShapeGlyph::ShapeGlyph(
   start : Int32,
   end : Int32,
   x_advance : Float,
@@ -101,7 +102,11 @@ pub struct ShapeLine {
 }
 
 ///|
-pub fn ShapeLine::new(rtl : Bool, glyphs : Array[ShapeGlyph]) -> ShapeLine {
+#alias(new, pending_deprecated="Use `ShapeLine(...)` instead")
+pub fn ShapeLine::ShapeLine(
+  rtl : Bool,
+  glyphs : Array[ShapeGlyph],
+) -> ShapeLine {
   { text: "", rtl, glyphs, }
 }
 

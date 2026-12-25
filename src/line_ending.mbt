@@ -47,7 +47,8 @@ pub struct LineIter {
 }
 
 ///|
-pub fn LineIter::new(string : String) -> LineIter {
+#alias(new, pending_deprecated="Use `LineIter(...)` instead")
+pub fn LineIter::LineIter(string : String) -> LineIter {
   { string, start: 0, end: string.length(), }
 }
 

@@ -83,7 +83,8 @@ pub impl Eq for Cursor with fn equal(self, other) {
 }
 
 ///|
-pub fn Cursor::new(line : Int32, index : Int32) -> Cursor {
+#alias(new, pending_deprecated="Use `Cursor(...)` instead")
+pub fn Cursor::Cursor(line : Int32, index : Int32) -> Cursor {
   Cursor::new_with_affinity(line, index, Before)
 }
 
@@ -112,7 +113,8 @@ pub impl Eq for LayoutCursor with fn equal(self, other) {
 }
 
 ///|
-pub fn LayoutCursor::new(
+#alias(new, pending_deprecated="Use `LayoutCursor(...)` instead")
+pub fn LayoutCursor::LayoutCursor(
   line : Int32,
   layout : Int32,
   glyph : Int32,
@@ -190,7 +192,8 @@ pub fn Scroll::default() -> Scroll {
 }
 
 ///|
-pub fn Scroll::new(
+#alias(new, pending_deprecated="Use `Scroll(...)` instead")
+pub fn Scroll::Scroll(
   line : Int32,
   vertical : Float,
   horizontal : Float,

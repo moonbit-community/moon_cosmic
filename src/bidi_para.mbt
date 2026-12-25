@@ -91,7 +91,8 @@ fn bidi_paragraphs_trim_trailing_b_separator(para : String) -> String {
 }
 
 ///|
-pub fn BidiParagraphs::new(text : String) -> BidiParagraphs {
+#alias(new, pending_deprecated="Use `BidiParagraphs(...)` instead")
+pub fn BidiParagraphs::BidiParagraphs(text : String) -> BidiParagraphs {
   let ranges = bidi_paragraphs_ranges(text)
   let pos = if ranges.length() == 0 { text.length() } else { ranges[0].0 }
   { text, ranges, cursor: 0, pos, }

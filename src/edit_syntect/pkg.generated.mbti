@@ -32,8 +32,9 @@ pub struct LineState {
   markdown_fence_char_opt : Char?
   clike_preproc_continuation : Bool
 }
+#alias(new, pending_deprecated)
+pub fn LineState::LineState() -> Self
 pub fn LineState::equal(Self, Self) -> Bool
-pub fn LineState::new() -> Self
 pub fn LineState::not_equal(Self, Self) -> Bool
 pub impl Eq for LineState
 
@@ -77,7 +78,8 @@ pub fn SyntaxEditor::update_theme(Self, String) -> (Self, Bool)
 
 pub struct SyntaxSystem {
 }
-pub fn SyntaxSystem::new() -> Self
+#alias(new, pending_deprecated)
+pub fn SyntaxSystem::SyntaxSystem() -> Self
 pub fn SyntaxSystem::plain_text_syntax(Self) -> String
 pub fn SyntaxSystem::syntax_for_extension(Self, String) -> String?
 pub fn SyntaxSystem::theme(Self, String) -> SyntaxTheme?

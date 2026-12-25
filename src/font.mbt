@@ -143,7 +143,8 @@ const CODEPOINT_NOT_SUPPORTED_PER_FONT_LIMIT : Int32 = 1024
 const WEIGHT_AXIS_TAG : UInt32 = 0x77676874U // "wght"
 
 ///|
-pub fn FontSystem::new() -> FontSystem {
+#alias(new, pending_deprecated="Use `FontSystem(...)` instead")
+pub fn FontSystem::FontSystem() -> FontSystem {
   FontSystem::new_with_locale("en-US")
 }
 

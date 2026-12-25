@@ -24,7 +24,11 @@ pub struct ShapeRunKey {
 }
 
 ///|
-pub fn ShapeRunKey::new(text : String, attrs_list : AttrsList) -> ShapeRunKey {
+#alias(new, pending_deprecated="Use `ShapeRunKey(...)` instead")
+pub fn ShapeRunKey::ShapeRunKey(
+  text : String,
+  attrs_list : AttrsList,
+) -> ShapeRunKey {
   let default_attrs = attrs_list.defaults()
   let spans : Array[(Int32, Int32, Attrs)] = []
   for s in attrs_list.spans_iter() {
@@ -72,7 +76,8 @@ pub struct ShapeRunCache {
 }
 
 ///|
-pub fn ShapeRunCache::new() -> ShapeRunCache {
+#alias(new, pending_deprecated="Use `ShapeRunCache(...)` instead")
+pub fn ShapeRunCache::ShapeRunCache() -> ShapeRunCache {
   { age: 0UL, cache: Default::default(), }
 }
 
