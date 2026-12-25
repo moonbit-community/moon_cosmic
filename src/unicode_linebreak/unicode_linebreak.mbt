@@ -24,14 +24,14 @@ pub fn word_indices_whitespace(s : String) -> Array[(Int32, Int32)] {
   let len = s.length()
   let mut i = 0
   while i < len {
-    while i < len && is_ws(s.code_unit_at(i).to_int()) {
+    while i < len && is_ws(s[i].to_int()) {
       i = i + 1
     }
     if i >= len {
       break
     }
     let start = i
-    while i < len && !is_ws(s.code_unit_at(i).to_int()) {
+    while i < len && !is_ws(s[i].to_int()) {
       i = i + 1
     }
     ranges.push((start, i))

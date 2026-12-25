@@ -129,7 +129,7 @@ fn find_substring_forward(
   for i in start..<(end + 1) {
     let mut ok = true
     for j in 0..<plen {
-      if text.code_unit_at(i + j) != pattern.code_unit_at(j) {
+      if text[i + j] != pattern[j] {
         ok = false
         break
       }
@@ -163,7 +163,7 @@ fn find_substring_backward(
   while true {
     let mut ok = true
     for j in 0..<plen {
-      if text.code_unit_at(i + j) != pattern.code_unit_at(j) {
+      if text[i + j] != pattern[j] {
         ok = false
         break
       }

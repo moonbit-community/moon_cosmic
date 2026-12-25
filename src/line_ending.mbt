@@ -70,15 +70,11 @@ pub fn LineIter::next(
   let len = self.end
   let mut i = start
   while i < len {
-    let code = self.string.code_unit_at(i).to_int()
+    let code = self.string[i].to_int()
     if is_cr(code) || is_lf(code) {
       let end = i
       let after0 = code
-      let after1 = if i + 1 < len {
-        self.string.code_unit_at(i + 1).to_int()
-      } else {
-        -1
-      }
+      let after1 = if i + 1 < len { self.string[i + 1].to_int() } else { -1 }
       let ending = if is_cr(after0) && is_lf(after1) {
         CrLf
       } else if is_lf(after0) && is_cr(after1) {

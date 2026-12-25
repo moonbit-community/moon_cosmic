@@ -740,7 +740,7 @@ pub fn ShapeLine::build(
   let glyphs : Array[ShapeGlyph] = []
   let len = text.length()
   for i in 0..<len {
-    let code = text.code_unit_at(i).to_int()
+    let code = text[i].to_int()
     let base_advance = if is_tab(code) {
       Float::from_double(tab_width.to_double())
     } else {
@@ -1005,7 +1005,7 @@ pub fn ShapeLine::build_with_font_system(
     let is_tab_glyph = g0.end - g0.start == 1 &&
       g0.start >= 0 &&
       g0.start < text.length() &&
-      is_tab(text.code_unit_at(g0.start).to_int())
+      is_tab(text[g0.start].to_int())
     if is_tab_glyph {
       let step = g0.x_advance.to_double() * tab_width.to_double()
       if step != 0.0 {

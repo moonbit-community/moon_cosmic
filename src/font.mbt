@@ -206,7 +206,7 @@ fn string_contains_ascii(haystack : String, needle : String) -> Bool {
   for i in 0..<(hlen - nlen + 1) {
     let mut ok = true
     for j in 0..<nlen {
-      if haystack.code_unit_at(i + j) != needle.code_unit_at(j) {
+      if haystack[i + j] != needle[j] {
         ok = false
         break
       }

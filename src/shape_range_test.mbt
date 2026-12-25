@@ -98,7 +98,7 @@ fn source_range_has_non_ws(text : String, start : Int32, end : Int32) -> Bool {
   }
   let mut i = s
   while i < e {
-    let cu = text.code_unit_at(i).to_int()
+    let cu = text[i].to_int()
     if cu != 32 && cu != 9 {
       return true
     }
@@ -133,7 +133,7 @@ test "ShapeLine.build_with_font_system keeps space glyphs on whitespace source r
     let mut i = glyph.start
     let mut has_non_ws = false
     while i < glyph.end && i < text.length() {
-      let cu = text.code_unit_at(i).to_int()
+      let cu = text[i].to_int()
       if cu != 32 && cu != 9 {
         has_non_ws = true
         break

@@ -22,7 +22,7 @@ fn ulb_slice_string(s : String, start : Int32, end : Int32) -> String {
 ///|
 fn ulb_find_code_unit(s : String, code : Int32) -> Int32? {
   for i in 0..<s.length() {
-    if s.code_unit_at(i).to_int() == code {
+    if s[i].to_int() == code {
       return Some(i)
     }
   }
@@ -39,7 +39,7 @@ fn ulb_find_substring(text : String, pattern : String) -> Int32? {
   for i in 0..<(end + 1) {
     let mut ok = true
     for j in 0..<plen {
-      if text.code_unit_at(i + j) != pattern.code_unit_at(j) {
+      if text[i + j] != pattern[j] {
         ok = false
         break
       }
@@ -55,7 +55,7 @@ fn ulb_find_substring(text : String, pattern : String) -> Int32? {
 fn ulb_trim_start_ws(s : String) -> String {
   let mut i = 0
   while i < s.length() {
-    let c = s.code_unit_at(i).to_int()
+    let c = s[i].to_int()
     if c != 32 && c != 9 {
       break
     }
@@ -69,12 +69,8 @@ fn ulb_split_lines(s : String) -> Array[String] {
   let lines : Array[String] = []
   let mut start = 0
   for i in 0..<s.length() {
-    if s.code_unit_at(i).to_int() == 10 {
-      let end = if i > start && s.code_unit_at(i - 1).to_int() == 13 {
-        i - 1
-      } else {
-        i
-      }
+    if s[i].to_int() == 10 {
+      let end = if i > start && s[i - 1].to_int() == 13 { i - 1 } else { i }
       lines.push(ulb_slice_string(s, start, end))
       start = i + 1
     }
@@ -90,7 +86,7 @@ fn ulb_tokenize_ws(s : String) -> Array[String] {
   let out : Array[String] = []
   let mut i = 0
   while i < s.length() {
-    let c = s.code_unit_at(i).to_int()
+    let c = s[i].to_int()
     if c == 32 || c == 9 {
       i = i + 1
       continue
@@ -98,7 +94,7 @@ fn ulb_tokenize_ws(s : String) -> Array[String] {
     let start = i
     i = i + 1
     while i < s.length() {
-      let d = s.code_unit_at(i).to_int()
+      let d = s[i].to_int()
       if d == 32 || d == 9 {
         break
       }
@@ -129,7 +125,7 @@ fn ulb_parse_hex(s : String) -> Int32? {
   }
   let mut v = 0
   for i in 0..<s.length() {
-    let d = match ulb_hex_digit(s.code_unit_at(i).to_int()) {
+    let d = match ulb_hex_digit(s[i].to_int()) {
       None => return None
       Some(x) => x
     }
@@ -196,7 +192,7 @@ test "unicode_linebreak parity on upstream LineBreakTest vectors" {
     if line.length() == 0 {
       continue
     }
-    if line.code_unit_at(0).to_int() == 35 {
+    if line[0].to_int() == 35 {
       continue
     }
     let hash_i = match ulb_find_code_unit(line, 35) {
