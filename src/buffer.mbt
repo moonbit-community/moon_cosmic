@@ -228,7 +228,7 @@ fn ensure_line_layout_cached(
 ///|
 fn line_has_tab(s : String) -> Bool {
   for i in 0..<s.length() {
-    if s.code_unit_at(i).to_int() == 9 {
+    if s[i].to_int() == 9 {
       return true
     }
   }

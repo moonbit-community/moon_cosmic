@@ -148,7 +148,7 @@ pub fn SyntaxSystem::theme(
 ///|
 fn normalize_extension(extension : String) -> String {
   let lower = ascii_lower(extension)
-  if lower.length() > 0 && lower.code_unit_at(0) == 46 {
+  if lower.length() > 0 && lower[0] == 46 {
     let sb = StringBuilder(capacity=lower.length() - 1)
     sb.write_view(lower[:].clamped_view(start=1, end=lower.length()))
     sb.to_string()

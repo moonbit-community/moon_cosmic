@@ -1492,7 +1492,7 @@ fn apply_align_to_line(
       // Distribute extra width across ASCII spaces in this line.
       let mut space_count = 0
       for i in line.start..<line.end {
-        if i >= 0 && i < text.length() && text.code_unit_at(i) == 32 {
+        if i >= 0 && i < text.length() && text[i] == 32 {
           space_count = space_count + 1
         }
       }
@@ -1508,7 +1508,7 @@ fn apply_align_to_line(
         if g.end - g.start == 1 &&
           g.start >= 0 &&
           g.start < text.length() &&
-          text.code_unit_at(g.start) == 32 {
+          text[g.start] == 32 {
           w = w + add
           glyphs.push({ ..g, x: g.x + dx, w, })
           dx = dx + add

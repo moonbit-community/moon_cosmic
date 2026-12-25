@@ -37,7 +37,7 @@ fn decode_base64_ascii(s : String) -> Bytes {
   let mut buf = 0
   let mut bits = 0
   for i in 0..<s.length() {
-    let cu = s.code_unit_at(i)
+    let cu = s[i]
     let c = cu.to_int()
     // Skip whitespace.
     if c == 10 || c == 13 || c == 32 || c == 9 {
