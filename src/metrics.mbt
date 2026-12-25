@@ -22,7 +22,8 @@ pub struct Metrics {
 }
 
 ///|
-pub fn Metrics::new(font_size : Float, line_height : Float) -> Metrics {
+#alias(new, pending_deprecated="Use `Metrics(...)` instead")
+pub fn Metrics::Metrics(font_size : Float, line_height : Float) -> Metrics {
   { font_size, line_height, }
 }
 

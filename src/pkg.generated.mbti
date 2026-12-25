@@ -100,6 +100,8 @@ pub struct Attrs {
   font_features : FontFeatures
   text_decoration : TextDecoration
 }
+#alias(new, pending_deprecated)
+pub fn Attrs::Attrs() -> Self
 pub fn Attrs::cache_key_flags(Self, UInt32) -> Self
 pub fn Attrs::cache_key_flags_value(Self) -> UInt32
 pub fn Attrs::color(Self, Color) -> Self
@@ -117,7 +119,6 @@ pub fn Attrs::letter_spacing_opt(Self) -> Float?
 pub fn Attrs::metadata(Self) -> Int32
 pub fn Attrs::metrics(Self, Metrics) -> Self
 pub fn Attrs::metrics_opt(Self) -> Metrics?
-pub fn Attrs::new() -> Self
 pub fn Attrs::not_equal(Self, Self) -> Bool
 pub fn Attrs::overline(Self) -> Self
 pub fn Attrs::overline_color(Self, Color) -> Self
@@ -141,6 +142,8 @@ pub struct AttrsList {
   defaults : Attrs
   spans : Array[AttrsSpan]
 }
+#alias(new, pending_deprecated)
+pub fn AttrsList::AttrsList(Attrs) -> Self
 pub fn AttrsList::add_span(Self, Int32, Int32, Attrs) -> Self
 pub fn AttrsList::defaults(Self) -> Attrs
 pub fn AttrsList::eq(Self, Self) -> Bool
@@ -148,7 +151,6 @@ pub fn AttrsList::equal(Self, Self) -> Bool
 pub fn AttrsList::get_span(Self, Int32) -> Attrs
 pub fn AttrsList::hash(Self) -> Int32
 pub fn AttrsList::hash_combine(Self, Hasher) -> Unit
-pub fn AttrsList::new(Attrs) -> Self
 pub fn AttrsList::not_equal(Self, Self) -> Bool
 pub fn AttrsList::spans_iter(Self) -> Array[AttrsSpan]
 pub fn AttrsList::split_off(Self, Int32) -> (Self, Self)
@@ -173,9 +175,10 @@ pub struct BidiInfo {
   levels : Array[Int32]
   paragraphs : Array[ParagraphInfo]
 }
+#alias(new, pending_deprecated)
+pub fn BidiInfo::BidiInfo(String) -> Self
 pub fn BidiInfo::adjusted_levels(Self) -> Array[Int32]
 pub fn BidiInfo::levels(Self) -> Array[Int32]
-pub fn BidiInfo::new(String) -> Self
 pub fn BidiInfo::new_with_para_level(String, Int32?) -> Self
 pub fn BidiInfo::paragraphs(Self) -> Array[ParagraphInfo]
 pub fn BidiInfo::rtl(Self) -> Bool
@@ -187,8 +190,9 @@ pub struct BidiParagraphs {
   cursor : Int32
   pos : Int32
 }
+#alias(new, pending_deprecated)
+pub fn BidiParagraphs::BidiParagraphs(String) -> Self
 pub fn BidiParagraphs::iter(Self) -> Iter[String]
-pub fn BidiParagraphs::new(String) -> Self
 pub fn BidiParagraphs::next(Self) -> (Self, String)?
 
 pub struct Buffer {
@@ -208,6 +212,8 @@ pub struct Buffer {
   dirty_text_set : Bool
   dirty_scroll : Bool
 }
+#alias(new, pending_deprecated)
+pub fn Buffer::Buffer(Metrics) -> Self
 pub fn Buffer::cursor_motion(Self, Cursor, Int32?, Motion) -> (Cursor, Int32?)?
 pub fn Buffer::draw(Self, FontSystem, SwashCache, Color, (Int32, Int32, UInt32, UInt32, Color) -> Unit) -> (Self, SwashCache)
 pub fn Buffer::draw_with_font_system(Self, FontSystem, SwashCache, Color, (Int32, Int32, UInt32, UInt32, Color) -> Unit) -> (Self, SwashCache)
@@ -222,7 +228,6 @@ pub fn Buffer::line_layout(Self, FontSystem, Int32) -> Array[LayoutLine]?
 pub fn Buffer::line_shape(Self, FontSystem, Int32) -> ShapeLine?
 pub fn Buffer::lines(Self) -> Array[BufferLine]
 pub fn Buffer::metrics(Self) -> Metrics
-pub fn Buffer::new(Metrics) -> Self
 pub fn Buffer::new_empty(Metrics) -> Self
 pub fn Buffer::redraw(Self) -> Bool
 pub fn Buffer::scroll(Self) -> Scroll
@@ -254,6 +259,8 @@ pub struct BufferLine {
   shaping : Shaping
   metadata : Int32?
 }
+#alias(new, pending_deprecated)
+pub fn BufferLine::BufferLine(String, LineEnding, AttrsList, Shaping) -> Self
 pub fn BufferLine::align(Self) -> Align?
 pub fn BufferLine::append(Self, Self) -> Self
 pub fn BufferLine::attrs_list(Self) -> AttrsList
@@ -264,7 +271,6 @@ pub fn BufferLine::layout_opt(Self) -> Array[LayoutLine]?
 pub fn BufferLine::layout_runs(Self, Float?, Float) -> Iter[LayoutRun]
 pub fn BufferLine::layout_with_font_system(Self, FontSystem, Float, Float?, Wrap, Ellipsize, Float?, Int32, Hinting) -> Self
 pub fn BufferLine::metadata(Self) -> Int32?
-pub fn BufferLine::new(String, LineEnding, AttrsList, Shaping) -> Self
 pub fn BufferLine::reset(Self) -> Self
 pub fn BufferLine::reset_layout(Self) -> Self
 pub fn BufferLine::reset_shaping(Self) -> Self
@@ -378,8 +384,9 @@ pub struct Cursor {
   index : Int32
   affinity : Affinity
 }
+#alias(new, pending_deprecated)
+pub fn Cursor::Cursor(Int32, Int32) -> Self
 pub fn Cursor::equal(Self, Self) -> Bool
-pub fn Cursor::new(Int32, Int32) -> Self
 pub fn Cursor::new_with_affinity(Int32, Int32, Affinity) -> Self
 pub fn Cursor::not_equal(Self, Self) -> Bool
 pub impl Eq for Cursor
@@ -388,10 +395,11 @@ pub struct DecorationMetrics {
   offset : Float
   thickness : Float
 }
+#alias(new, pending_deprecated)
+pub fn DecorationMetrics::DecorationMetrics(Float, Float) -> Self
 pub fn DecorationMetrics::equal(Self, Self) -> Bool
 pub fn DecorationMetrics::hash(Self) -> Int32
 pub fn DecorationMetrics::hash_combine(Self, Hasher) -> Unit
-pub fn DecorationMetrics::new(Float, Float) -> Self
 pub fn DecorationMetrics::not_equal(Self, Self) -> Bool
 pub impl Eq for DecorationMetrics
 pub impl Hash for DecorationMetrics
@@ -413,6 +421,8 @@ pub struct Editor {
   auto_indent : Bool
   change_opt : Change?
 }
+#alias(new, pending_deprecated)
+pub fn Editor::Editor(Buffer) -> Self
 pub fn Editor::action(Self, Action) -> Self
 pub fn Editor::apply_change(Self, Change) -> (Self, Bool)
 pub fn Editor::auto_indent(Self) -> Bool
@@ -426,7 +436,6 @@ pub fn Editor::editor(Self) -> Self
 pub fn Editor::finish_change(Self) -> (Self, Change?)
 pub fn Editor::insert_at(Self, Cursor, String, AttrsList?) -> (Self, Cursor)
 pub fn Editor::insert_string(Self, String, AttrsList?) -> Self
-pub fn Editor::new(Buffer) -> Self
 pub fn[R : Renderer] Editor::render(Self, R, Color, Color, Color, Color) -> Unit
 pub fn Editor::selection(Self) -> Selection
 pub fn Editor::selection_bounds(Self) -> (Cursor, Cursor)?
@@ -497,10 +506,11 @@ pub struct Feature {
   tag : FeatureTag
   value : UInt32
 }
+#alias(new, pending_deprecated)
+pub fn Feature::Feature(FeatureTag, UInt32) -> Self
 pub fn Feature::equal(Self, Self) -> Bool
 pub fn Feature::hash(Self) -> Int32
 pub fn Feature::hash_combine(Self, Hasher) -> Unit
-pub fn Feature::new(FeatureTag, UInt32) -> Self
 pub fn Feature::not_equal(Self, Self) -> Bool
 pub fn Feature::tag(Self) -> FeatureTag
 pub fn Feature::value(Self) -> UInt32
@@ -510,12 +520,13 @@ pub impl Hash for Feature
 pub struct FeatureTag {
   value : UInt32
 }
+#alias(new, pending_deprecated)
+pub fn FeatureTag::FeatureTag(String) -> Self
 pub fn FeatureTag::as_tag(Self) -> UInt32
 pub fn FeatureTag::equal(Self, Self) -> Bool
 pub fn FeatureTag::from_tag(UInt32) -> Self
 pub fn FeatureTag::hash(Self) -> Int32
 pub fn FeatureTag::hash_combine(Self, Hasher) -> Unit
-pub fn FeatureTag::new(String) -> Self
 pub fn FeatureTag::not_equal(Self, Self) -> Bool
 pub impl Eq for FeatureTag
 pub impl Hash for FeatureTag
@@ -548,13 +559,14 @@ pub fn FontEntry::source_index(Self) -> Int32
 pub struct FontFeatures {
   features : Array[Feature]
 }
+#alias(new, pending_deprecated)
+pub fn FontFeatures::FontFeatures() -> Self
 pub fn FontFeatures::disable(Self, FeatureTag) -> Self
 pub fn FontFeatures::enable(Self, FeatureTag) -> Self
 pub fn FontFeatures::equal(Self, Self) -> Bool
 pub fn FontFeatures::features(Self) -> Array[Feature]
 pub fn FontFeatures::hash(Self) -> Int32
 pub fn FontFeatures::hash_combine(Self, Hasher) -> Unit
-pub fn FontFeatures::new() -> Self
 pub fn FontFeatures::not_equal(Self, Self) -> Bool
 pub fn FontFeatures::set(Self, FeatureTag, UInt32) -> Self
 pub impl Eq for FontFeatures
@@ -582,6 +594,8 @@ pub struct FontSystem {
   shape_run_cache : ShapeRunCache
   // private fields
 }
+#alias(new, pending_deprecated)
+pub fn FontSystem::FontSystem() -> Self
 pub fn FontSystem::clear_fallback_profile(Self) -> Self
 pub fn FontSystem::clear_fallback_warning_handler(Self) -> Self
 pub fn FontSystem::count_supported_codepoints(Self, Int32, Array[UInt32]) -> Int32
@@ -594,7 +608,6 @@ pub fn FontSystem::get_font(Self, Int32) -> @moon_swash.FontRef?
 pub fn FontSystem::get_font_entry(Self, Int32) -> FontEntry?
 pub fn FontSystem::load_font_data(Self, Bytes) -> Self
 pub fn FontSystem::locale(Self) -> String
-pub fn FontSystem::new() -> Self
 pub fn FontSystem::new_with_locale(String) -> Self
 pub fn FontSystem::resolve(Self, Attrs) -> Int32?
 pub fn FontSystem::resolve_for_codepoint(Self, Attrs, UInt32) -> Int32?
@@ -634,8 +647,9 @@ pub struct LayoutCursor {
   layout : Int32
   glyph : Int32
 }
+#alias(new, pending_deprecated)
+pub fn LayoutCursor::LayoutCursor(Int32, Int32, Int32) -> Self
 pub fn LayoutCursor::equal(Self, Self) -> Bool
-pub fn LayoutCursor::new(Int32, Int32, Int32) -> Self
 pub fn LayoutCursor::not_equal(Self, Self) -> Bool
 pub impl Eq for LayoutCursor
 
@@ -657,7 +671,8 @@ pub struct LayoutGlyph {
   metadata : Int32
   cache_key_flags : UInt32
 }
-pub fn LayoutGlyph::new(Int32, Int32, Float, Int32, Int32, Int32, Float, Float, Float, Int32) -> Self
+#alias(new, pending_deprecated)
+pub fn LayoutGlyph::LayoutGlyph(Int32, Int32, Float, Int32, Int32, Int32, Float, Float, Float, Int32) -> Self
 pub fn LayoutGlyph::physical(Self, (Float, Float), Float) -> PhysicalGlyph
 
 pub struct LayoutLine {
@@ -689,18 +704,20 @@ pub struct LegacyRenderer {
   cache : SwashCache
   callback : (Int32, Int32, UInt32, UInt32, Color) -> Unit
 }
+#alias(new, pending_deprecated)
+pub fn LegacyRenderer::LegacyRenderer(FontSystem, SwashCache, (Int32, Int32, UInt32, UInt32, Color) -> Unit) -> Self
 pub fn LegacyRenderer::glyph(Self, PhysicalGlyph, Color) -> Unit
-pub fn LegacyRenderer::new(FontSystem, SwashCache, (Int32, Int32, UInt32, UInt32, Color) -> Unit) -> Self
 pub fn LegacyRenderer::rectangle(Self, Int32, Int32, UInt32, UInt32, Color) -> Unit
 pub impl Renderer for LegacyRenderer
 
 pub struct LetterSpacing {
   bits : UInt32
 }
+#alias(new, pending_deprecated)
+pub fn LetterSpacing::LetterSpacing(Float) -> Self
 pub fn LetterSpacing::equal(Self, Self) -> Bool
 pub fn LetterSpacing::hash(Self) -> Int32
 pub fn LetterSpacing::hash_combine(Self, Hasher) -> Unit
-pub fn LetterSpacing::new(Float) -> Self
 pub fn LetterSpacing::not_equal(Self, Self) -> Bool
 pub fn LetterSpacing::value(Self) -> Float
 pub impl Eq for LetterSpacing
@@ -727,7 +744,8 @@ pub struct LineIter {
   start : Int32
   end : Int32
 }
-pub fn LineIter::new(String) -> Self
+#alias(new, pending_deprecated)
+pub fn LineIter::LineIter(String) -> Self
 pub fn LineIter::next(Self) -> (Self, (Int32, Int32, LineEnding)?)
 
 pub struct LineState {
@@ -745,8 +763,9 @@ pub struct LineState {
   markdown_fence_char_opt : Char?
   clike_preproc_continuation : Bool
 }
+#alias(new, pending_deprecated)
+pub fn LineState::LineState() -> Self
 pub fn LineState::equal(Self, Self) -> Bool
-pub fn LineState::new() -> Self
 pub fn LineState::not_equal(Self, Self) -> Bool
 pub impl Eq for LineState
 
@@ -754,7 +773,8 @@ pub struct Metrics {
   font_size : Float
   line_height : Float
 }
-pub fn Metrics::new(Float, Float) -> Self
+#alias(new, pending_deprecated)
+pub fn Metrics::Metrics(Float, Float) -> Self
 pub fn Metrics::relative(Float, Float) -> Self
 pub fn Metrics::scale(Self, Float) -> Self
 
@@ -807,8 +827,9 @@ pub struct Scroll {
   vertical : Float
   horizontal : Float
 }
+#alias(new, pending_deprecated)
+pub fn Scroll::Scroll(Int32, Float, Float) -> Self
 pub fn Scroll::default() -> Self
-pub fn Scroll::new(Int32, Float, Float) -> Self
 
 pub(all) enum Selection {
   None
@@ -841,7 +862,8 @@ pub struct ShapeGlyph {
   level : Int32
   metrics_opt : Metrics?
 }
-pub fn ShapeGlyph::new(Int32, Int32, Float, Float, Float, Float, Int32, Int32, Int32) -> Self
+#alias(new, pending_deprecated)
+pub fn ShapeGlyph::ShapeGlyph(Int32, Int32, Float, Float, Float, Float, Int32, Int32, Int32) -> Self
 pub fn ShapeGlyph::width(Self, Float) -> Float
 pub fn ShapeGlyph::with_ascent_descent(Self, Float, Float) -> Self
 
@@ -850,22 +872,24 @@ pub struct ShapeLine {
   rtl : Bool
   glyphs : Array[ShapeGlyph]
 }
+#alias(new, pending_deprecated)
+pub fn ShapeLine::ShapeLine(Bool, Array[ShapeGlyph]) -> Self
 pub fn ShapeLine::build(Self, String, AttrsList, Shaping, Int32) -> Self
 pub fn ShapeLine::build_with_font_system(Self, FontSystem, String, AttrsList, Shaping, Int32) -> Self
 pub fn ShapeLine::empty() -> Self
 pub fn ShapeLine::layout(Self, Float, Float?, Wrap, Ellipsize, Align?, Float?, Hinting) -> Array[LayoutLine]
 pub fn ShapeLine::layout_to_buffer(Self, Float, Float?, Wrap, Ellipsize, Align?, Array[LayoutLine], Float?, Hinting) -> Unit
-pub fn ShapeLine::new(Bool, Array[ShapeGlyph]) -> Self
 pub fn ShapeLine::width(Self, Float) -> Float
 
 pub struct ShapeRunCache {
   mut age : UInt64
   cache : @hashmap.HashMap[ShapeRunKey, (UInt64, Array[ShapeGlyph])]
 }
+#alias(new, pending_deprecated)
+pub fn ShapeRunCache::ShapeRunCache() -> Self
 pub fn ShapeRunCache::clear(Self) -> Unit
 pub fn ShapeRunCache::get(Self, ShapeRunKey) -> Array[ShapeGlyph]?
 pub fn ShapeRunCache::insert(Self, ShapeRunKey, Array[ShapeGlyph]) -> Unit
-pub fn ShapeRunCache::new() -> Self
 pub fn ShapeRunCache::output(Self, &Logger) -> Unit
 pub fn ShapeRunCache::peek(Self, ShapeRunKey) -> Array[ShapeGlyph]?
 pub fn ShapeRunCache::to_string(Self) -> String
@@ -877,10 +901,11 @@ pub struct ShapeRunKey {
   default_attrs : Attrs
   attrs_spans : Array[(Int32, Int32, Attrs)]
 }
+#alias(new, pending_deprecated)
+pub fn ShapeRunKey::ShapeRunKey(String, AttrsList) -> Self
 pub fn ShapeRunKey::equal(Self, Self) -> Bool
 pub fn ShapeRunKey::hash(Self) -> Int32
 pub fn ShapeRunKey::hash_combine(Self, Hasher) -> Unit
-pub fn ShapeRunKey::new(String, AttrsList) -> Self
 pub fn ShapeRunKey::not_equal(Self, Self) -> Bool
 pub impl Eq for ShapeRunKey
 pub impl Hash for ShapeRunKey
@@ -915,11 +940,12 @@ pub struct SwashCache {
   image_cache : @hashmap.HashMap[CacheKey, @scale.Image?]
   outline_path_cache : @hashmap.HashMap[CacheKey, (Array[@moon_zeno.Vector], Array[@moon_zeno.Verb])?]
 }
+#alias(new, pending_deprecated)
+pub fn SwashCache::SwashCache() -> Self
 pub fn SwashCache::get_image(Self, FontSystem, CacheKey) -> @scale.Image?
 pub fn SwashCache::get_image_uncached(Self, FontSystem, CacheKey) -> @scale.Image?
 pub fn SwashCache::get_outline_commands(Self, FontSystem, CacheKey) -> (Array[@moon_zeno.Vector], Array[@moon_zeno.Verb])?
 pub fn SwashCache::get_outline_commands_uncached(Self, FontSystem, CacheKey) -> (Array[@moon_zeno.Vector], Array[@moon_zeno.Verb])?
-pub fn SwashCache::new() -> Self
 pub fn SwashCache::with_pixels(Self, FontSystem, CacheKey, Color, (Int32, Int32, Color) -> Unit) -> Unit
 
 pub struct SyntaxEditor {
@@ -963,7 +989,8 @@ pub impl Edit for SyntaxEditor
 
 pub struct SyntaxSystem {
 }
-pub fn SyntaxSystem::new() -> Self
+#alias(new, pending_deprecated)
+pub fn SyntaxSystem::SyntaxSystem() -> Self
 pub fn SyntaxSystem::plain_text_syntax(Self) -> String
 pub fn SyntaxSystem::syntax_for_extension(Self, String) -> String?
 pub fn SyntaxSystem::theme(Self, String) -> SyntaxTheme?
@@ -994,11 +1021,12 @@ pub struct TextDecoration {
   overline : Bool
   overline_color_opt : Color?
 }
+#alias(new, pending_deprecated)
+pub fn TextDecoration::TextDecoration() -> Self
 pub fn TextDecoration::equal(Self, Self) -> Bool
 pub fn TextDecoration::has_decoration(Self) -> Bool
 pub fn TextDecoration::hash(Self) -> Int32
 pub fn TextDecoration::hash_combine(Self, Hasher) -> Unit
-pub fn TextDecoration::new() -> Self
 pub fn TextDecoration::not_equal(Self, Self) -> Bool
 pub impl Eq for TextDecoration
 pub impl Hash for TextDecoration
@@ -1052,6 +1080,8 @@ pub struct ViEditor {
   registers : Array[(Char, Selection, String)]
   register_opt : String?
 }
+#alias(new, pending_deprecated)
+pub fn ViEditor::ViEditor(Editor) -> Self
 pub fn ViEditor::action(Self, Action) -> Self
 pub fn ViEditor::apply_change(Self, Change) -> (Self, Bool)
 pub fn ViEditor::auto_indent(Self) -> Bool
@@ -1068,7 +1098,6 @@ pub fn ViEditor::feed_string(Self, String) -> Self
 pub fn ViEditor::finish_change(Self) -> (Self, Change?)
 pub fn ViEditor::insert_string(Self, String, AttrsList?) -> Self
 pub fn ViEditor::mode(Self) -> ViMode
-pub fn ViEditor::new(Editor) -> Self
 pub fn ViEditor::redo(Self) -> Self
 pub fn ViEditor::save_point(Self) -> Self
 pub fn ViEditor::selection(Self) -> Selection
@@ -1104,11 +1133,12 @@ pub(all) enum ViOperator {
 pub struct Weight {
   value : Int32
 }
+#alias(new, pending_deprecated)
+pub fn Weight::Weight(Int32) -> Self
 pub fn Weight::bold() -> Self
 pub fn Weight::equal(Self, Self) -> Bool
 pub fn Weight::hash(Self) -> Int32
 pub fn Weight::hash_combine(Self, Hasher) -> Unit
-pub fn Weight::new(Int32) -> Self
 pub fn Weight::normal() -> Self
 pub fn Weight::not_equal(Self, Self) -> Bool
 pub fn Weight::output(Self, &Logger) -> Unit

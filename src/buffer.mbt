@@ -33,7 +33,8 @@ pub struct Buffer {
 }
 
 ///|
-pub fn Buffer::new(metrics : Metrics) -> Buffer {
+#alias(new, pending_deprecated="Use `Buffer(...)` instead")
+pub fn Buffer::Buffer(metrics : Metrics) -> Buffer {
   Buffer::new_empty(metrics)
 }
 

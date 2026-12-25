@@ -231,7 +231,8 @@ pub struct Editor {
 }
 
 ///|
-pub fn Editor::new(buffer : Buffer) -> Editor {
+#alias(new, pending_deprecated="Use `Editor(...)` instead")
+pub fn Editor::Editor(buffer : Buffer) -> Editor {
   {
     buffer,
     cursor: Cursor::new(0, 0),

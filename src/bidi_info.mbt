@@ -1537,7 +1537,8 @@ fn bidi_adjust_levels_l1_for_para(
 }
 
 ///|
-pub fn BidiInfo::new(text : String) -> BidiInfo {
+#alias(new, pending_deprecated="Use `BidiInfo(...)` instead")
+pub fn BidiInfo::BidiInfo(text : String) -> BidiInfo {
   BidiInfo::new_with_para_level(text, None)
 }
 

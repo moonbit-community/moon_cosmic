@@ -911,7 +911,8 @@ pub struct ViEditor {
 }
 
 ///|
-pub fn ViEditor::new(editor : Editor) -> ViEditor {
+#alias(new, pending_deprecated="Use `ViEditor(...)` instead")
+pub fn ViEditor::ViEditor(editor : Editor) -> ViEditor {
   {
     editor,
     mode: Normal,

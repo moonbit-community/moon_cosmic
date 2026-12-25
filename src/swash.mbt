@@ -144,7 +144,8 @@ pub struct SwashCache {
 }
 
 ///|
-pub fn SwashCache::new() -> SwashCache {
+#alias(new, pending_deprecated="Use `SwashCache(...)` instead")
+pub fn SwashCache::SwashCache() -> SwashCache {
   {
     context: ScaleContext(),
     image_cache: Default::default(),

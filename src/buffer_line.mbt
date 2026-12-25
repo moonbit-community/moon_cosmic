@@ -547,7 +547,8 @@ pub struct BufferLine {
 }
 
 ///|
-pub fn BufferLine::new(
+#alias(new, pending_deprecated="Use `BufferLine(...)` instead")
+pub fn BufferLine::BufferLine(
   text : String,
   ending : LineEnding,
   attrs_list : AttrsList,

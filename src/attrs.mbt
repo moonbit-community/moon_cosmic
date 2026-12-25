@@ -247,7 +247,8 @@ pub impl Show for CacheMetrics with fn output(self, logger) {
 }
 
 ///|
-pub fn Weight::new(value : Int32) -> Weight {
+#alias(new, pending_deprecated="Use `Weight(...)` instead")
+pub fn Weight::Weight(value : Int32) -> Weight {
   { value, }
 }
 
@@ -287,7 +288,8 @@ pub struct FeatureTag {
 }
 
 ///|
-pub fn FeatureTag::new(tag : String) -> FeatureTag {
+#alias(new, pending_deprecated="Use `FeatureTag(...)` instead")
+pub fn FeatureTag::FeatureTag(tag : String) -> FeatureTag {
   { value: @moon_swash.tag_from_str_lossy(tag), }
 }
 
@@ -318,7 +320,8 @@ pub struct Feature {
 }
 
 ///|
-pub fn Feature::new(tag : FeatureTag, value : UInt32) -> Feature {
+#alias(new, pending_deprecated="Use `Feature(...)` instead")
+pub fn Feature::Feature(tag : FeatureTag, value : UInt32) -> Feature {
   { tag, value, }
 }
 
@@ -349,7 +352,8 @@ pub struct FontFeatures {
 }
 
 ///|
-pub fn FontFeatures::new() -> FontFeatures {
+#alias(new, pending_deprecated="Use `FontFeatures(...)` instead")
+pub fn FontFeatures::FontFeatures() -> FontFeatures {
   { features: [], }
 }
 
@@ -429,7 +433,8 @@ fn normalize_letter_spacing_bits(value : Float) -> UInt32 {
 }
 
 ///|
-pub fn LetterSpacing::new(value : Float) -> LetterSpacing {
+#alias(new, pending_deprecated="Use `LetterSpacing(...)` instead")
+pub fn LetterSpacing::LetterSpacing(value : Float) -> LetterSpacing {
   { bits: normalize_letter_spacing_bits(value), }
 }
 
@@ -485,7 +490,8 @@ pub struct TextDecoration {
 }
 
 ///|
-pub fn TextDecoration::new() -> TextDecoration {
+#alias(new, pending_deprecated="Use `TextDecoration(...)` instead")
+pub fn TextDecoration::TextDecoration() -> TextDecoration {
   {
     underline: None,
     underline_color_opt: None,
@@ -546,7 +552,8 @@ pub struct DecorationMetrics {
 }
 
 ///|
-pub fn DecorationMetrics::new(
+#alias(new, pending_deprecated="Use `DecorationMetrics(...)` instead")
+pub fn DecorationMetrics::DecorationMetrics(
   offset : Float,
   thickness : Float,
 ) -> DecorationMetrics {
@@ -604,7 +611,8 @@ pub struct Attrs {
 }
 
 ///|
-pub fn Attrs::new() -> Attrs {
+#alias(new, pending_deprecated="Use `Attrs(...)` instead")
+pub fn Attrs::Attrs() -> Attrs {
   Attrs::with_metadata(0)
 }
 
@@ -876,7 +884,8 @@ pub struct AttrsList {
 }
 
 ///|
-pub fn AttrsList::new(defaults : Attrs) -> AttrsList {
+#alias(new, pending_deprecated="Use `AttrsList(...)` instead")
+pub fn AttrsList::AttrsList(defaults : Attrs) -> AttrsList {
   { defaults, spans: [], }
 }
 

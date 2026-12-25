@@ -76,7 +76,8 @@ pub struct DecorationSpan {
 
 ///|
 /// Convenience constructor (fills optional fields with defaults).
-pub fn LayoutGlyph::new(
+#alias(new, pending_deprecated="Use `LayoutGlyph(...)` instead")
+pub fn LayoutGlyph::LayoutGlyph(
   start : Int32,
   end : Int32,
   font_size : Float,

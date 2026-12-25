@@ -101,7 +101,8 @@ fn theme_base16_ocean_light() -> SyntaxTheme {
 pub struct SyntaxSystem {}
 
 ///|
-pub fn SyntaxSystem::new() -> SyntaxSystem {
+#alias(new, pending_deprecated="Use `SyntaxSystem(...)` instead")
+pub fn SyntaxSystem::SyntaxSystem() -> SyntaxSystem {
   let system = SyntaxSystem::{ }
   system
 }
@@ -257,7 +258,8 @@ pub struct LineState {
 }
 
 ///|
-pub fn LineState::new() -> LineState {
+#alias(new, pending_deprecated="Use `LineState(...)` instead")
+pub fn LineState::LineState() -> LineState {
   {
     block_comment_depth: 0,
     markup_comment_open: false,

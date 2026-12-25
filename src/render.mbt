@@ -248,7 +248,8 @@ pub struct LegacyRenderer {
 }
 
 ///|
-pub fn LegacyRenderer::new(
+#alias(new, pending_deprecated="Use `LegacyRenderer(...)` instead")
+pub fn LegacyRenderer::LegacyRenderer(
   font_system : FontSystem,
   cache : SwashCache,
   callback : (Int32, Int32, UInt32, UInt32, Color) -> Unit,

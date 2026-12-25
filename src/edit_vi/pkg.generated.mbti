@@ -34,13 +34,14 @@ pub struct ViEditor {
   registers : Array[(Char, @moon_cosmic.Selection, String)]
   register_opt : String?
 }
+#alias(new, pending_deprecated)
+pub fn ViEditor::ViEditor(@moon_cosmic.Editor) -> Self
 pub fn ViEditor::changed(Self) -> Bool
 pub fn ViEditor::editor(Self) -> @moon_cosmic.Editor
 pub fn ViEditor::escape(Self) -> Self
 pub fn ViEditor::feed_char(Self, Char) -> Self
 pub fn ViEditor::feed_string(Self, String) -> Self
 pub fn ViEditor::mode(Self) -> ViMode
-pub fn ViEditor::new(@moon_cosmic.Editor) -> Self
 pub fn ViEditor::redo(Self) -> Self
 pub fn ViEditor::save_point(Self) -> Self
 pub fn ViEditor::set_changed(Self, Bool) -> Self
