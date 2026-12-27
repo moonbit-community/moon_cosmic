@@ -204,7 +204,7 @@ fn deleted_text(buffer : Buffer, start : Cursor, end : Cursor) -> String {
     let first = lines[start_line]
     let first_text = first.text()
     let a = clamp(start.index, 0, first_text.length())
-    sb.write_view(first_text[:].clamped_view(start=a, end=first_text.length()))
+    sb.write_view(first_text[:][a:first_text.length()])
     sb.write_string(first.ending().as_str())
     for i in (start_line + 1)..<end_line {
       let l = lines[i]
@@ -214,7 +214,7 @@ fn deleted_text(buffer : Buffer, start : Cursor, end : Cursor) -> String {
     let last = lines[end_line]
     let last_text = last.text()
     let b = clamp(end.index, 0, last_text.length())
-    sb.write_view(last_text[:].clamped_view(start=0, end=b))
+    sb.write_view(last_text[:][0:b])
     sb.to_string()
   }
 }
@@ -615,9 +615,7 @@ pub fn Editor::copy_selection(self : Editor) -> String? {
         // First line.
         {
           let text = lines[start.line].text()
-          sb.write_view(
-            text[:].clamped_view(start=start.index, end=text.length()),
-          )
+          sb.write_view(text[:][start.index:text.length()])
           sb.write_string("\n")
         }
         // Interior lines.
@@ -628,7 +626,7 @@ pub fn Editor::copy_selection(self : Editor) -> String? {
         // Last line.
         {
           let text = lines[end.line].text()
-          sb.write_view(text[:].clamped_view(start=0, end=end.index))
+          sb.write_view(text[:][0:end.index])
         }
         Some(sb.to_string())
       }

@@ -151,7 +151,7 @@ fn normalize_extension(extension : String) -> String {
   let lower = ascii_lower(extension)
   if lower.length() > 0 && lower[0] == 46 {
     let sb = StringBuilder(capacity=lower.length() - 1)
-    sb.write_view(lower[:].clamped_view(start=1, end=lower.length()))
+    sb.write_view(lower[:][1:lower.length()])
     sb.to_string()
   } else {
     lower
@@ -321,7 +321,7 @@ pub struct SyntaxEditor {
 ///|
 fn syntax_slice_string(s : String, start : Int32, end : Int32) -> String {
   let sb = StringBuilder(capacity=(end - start) * 2)
-  sb.write_view(s[:].clamped_view(start~, end~))
+  sb.write_view(s[:][start:end])
   sb.to_string()
 }
 
