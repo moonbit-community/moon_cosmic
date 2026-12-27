@@ -266,7 +266,7 @@ fn string_pop_last_char(s : String) -> String {
     last = p.0
   }
   let sb = StringBuilder(capacity=last)
-  sb.write_view(s[:].clamped_view(start=0, end=last))
+  sb.write_view(s[:][0:last])
   sb.to_string()
 }
 

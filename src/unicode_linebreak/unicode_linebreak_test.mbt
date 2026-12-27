@@ -15,7 +15,7 @@
 ///|
 fn ulb_slice_string(s : String, start : Int32, end : Int32) -> String {
   let sb = StringBuilder(capacity=end - start)
-  sb.write_view(s[:].clamped_view(start~, end~))
+  sb.write_view(s[:][start:end])
   sb.to_string()
 }
 
