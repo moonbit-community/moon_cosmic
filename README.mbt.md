@@ -104,7 +104,7 @@ Some tests require real font metrics. This repo embeds `Inter-Regular.ttf` into 
 To regenerate it (if test font data changes):
 
 ```bash
-python3 scripts/gen_test_font_mbt.py
+moon run --target wasm scripts/gen_test_font_mbt.mbtx
 moon fmt
 moon test
 ```
