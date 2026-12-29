@@ -1,0 +1,150 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/encoding/base64",
+}
+----
+
+///|
+/// Generate a MoonBit *_test.mbt file embedding a TTF as base64.
+///
+/// This is intentionally a tiny build helper for this repo's test suite; it keeps
+/// large base64 blobs out of handwritten edits.
+
+///|
+const CHUNK_WIDTH : Int32 = 76
+
+///|
+const HEADER : String =
+  #|// Copyright 2025 International Digital Economy Academy
+  #|//
+  #|// Licensed under the Apache License, Version 2.0 (the "License");
+  #|// you may not use this file except in compliance with the License.
+  #|// You may obtain a copy of the License at
+  #|//
+  #|//     http://www.apache.org/licenses/LICENSE-2.0
+  #|//
+  #|// Unless required by applicable law or agreed to in writing, software
+  #|// distributed under the License is distributed on an "AS IS" BASIS,
+  #|// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  #|// See the License for the specific language governing permissions and
+  #|// limitations under the License.
+  #|
+  #|///|
+  #|/// Embedded font data for tests (base64).
+  #|fn base64_value(cu : UInt16) -> Int32? {
+  #|  let c = cu.to_int()
+  #|  if c >= 65 && c <= 90 {
+  #|    Some(c - 65)
+  #|  } else if c >= 97 && c <= 122 {
+  #|    Some(c - 97 + 26)
+  #|  } else if c >= 48 && c <= 57 {
+  #|    Some(c - 48 + 52)
+  #|  } else if c == 43 {
+  #|    Some(62)
+  #|  } else if c == 47 {
+  #|    Some(63)
+  #|  } else {
+  #|    None
+  #|  }
+  #|}
+  #|
+  #|///|
+  #|fn decode_base64_ascii(s : String) -> Bytes {
+  #|  let out : Array[Byte] = []
+  #|  let mut buf = 0
+  #|  let mut bits = 0
+  #|  for i in 0..<s.length() {
+  #|    let cu = s[i]
+  #|    let c = cu.to_int()
+  #|    // Skip whitespace.
+  #|    if c == 10 || c == 13 || c == 32 || c == 9 {
+  #|      continue
+  #|    }
+  #|    // Padding.
+  #|    if c == 61 {
+  #|      break
+  #|    }
+  #|    match base64_value(cu) {
+  #|      None => continue
+  #|      Some(v) => {
+  #|        buf = (buf << 6) | v
+  #|        bits = bits + 6
+  #|        while bits >= 8 {
+  #|          bits = bits - 8
+  #|          let b = (buf >> bits) & 0xFF
+  #|          out.push(b.to_byte())
+  #|        }
+  #|        // Keep buf from growing unbounded.
+  #|        if bits == 0 {
+  #|          buf = 0
+  #|        } else {
+  #|          buf = buf & ((1 << bits) - 1)
+  #|        }
+  #|      }
+  #|    }
+  #|  }
+  #|  Bytes::from_array(out[:])
+  #|}
+  #|
+  #|///|
+  #|fn inter_regular_ttf_b64() -> String {
+
+///|
+const FOOTER : String =
+  #|  sb.to_string()
+  #|}
+  #|
+  #|///|
+  #|pub fn test_font_inter_regular_ttf() -> Bytes {
+  #|  decode_base64_ascii(inter_regular_ttf_b64())
+  #|}
+  #|
+
+///|
+async fn resolve_repo_prefix() -> String {
+  if @fs.exists("moon.mod") {
+    ""
+  } else {
+    let parent_has_mod = @fs.exists("../moon.mod") catch { _ => false }
+    if parent_has_mod {
+      "../"
+    } else {
+      ""
+    }
+  }
+}
+
+///|
+fn render_test_font_mbt(font_bytes : Bytes) -> String {
+  let b64 = @base64.encode(font_bytes[:])
+  let sb = StringBuilder(capacity=HEADER.length() + b64.length() * 2 + 256)
+  sb.write_string(HEADER)
+  sb.write_string("\n  let sb = StringBuilder(capacity=\{b64.length()})\n")
+  let len = b64.length()
+  let mut i = 0
+  while i < len {
+    let end = if i + CHUNK_WIDTH < len { i + CHUNK_WIDTH } else { len }
+    let chunk = b64[i:end]
+    if chunk.length() > 58 {
+      sb.write_string("  sb.write_string(\n    \"\{chunk}\",\n  )\n")
+    } else {
+      sb.write_string("  sb.write_string(\"\{chunk}\")\n")
+    }
+    i = end
+  }
+  sb.write_string(FOOTER)
+  sb.to_string()
+}
+
+///|
+fn main {
+  let prefix = resolve_repo_prefix()
+  let font_path = "\{prefix}fonts/Inter-Regular.ttf"
+  let out_path = "\{prefix}src/test_fonts_test.mbt"
+  let font_bytes = @fs.read_binary(font_path)
+  let rendered = render_test_font_mbt(font_bytes)
+  @fs.write_text(out_path, rendered, create_mode=CreateOrTruncate)
+  let size = @fs.file_size(out_path)
+  println("Wrote \{out_path} (\{size} bytes)")
+}
